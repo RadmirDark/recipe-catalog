@@ -85,11 +85,13 @@ class RecipeDetailDialog(QDialog):
             item = layout.takeAt(0)
             widget = item.widget()
             if widget is not None:
+                widget.setParent(None)
                 widget.deleteLater()
             elif item.layout() is not None:
                 while item.layout().count():
                     sub = item.layout().takeAt(0)
                     if sub.widget() is not None:
+                        sub.widget().setParent(None)
                         sub.widget().deleteLater()
 
     def _refresh_content(self) -> None:

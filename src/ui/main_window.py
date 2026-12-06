@@ -242,6 +242,7 @@ class MainWindow(QMainWindow):
             item = self._grid_layout.takeAt(0)
             widget = item.widget()
             if widget is not None:
+                widget.setParent(None)
                 widget.deleteLater()
 
         cat_item = self._category_list.currentItem()
