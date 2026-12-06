@@ -69,7 +69,7 @@ class IUserRepository(ABC):
         """Return user record by unique username, or None."""
 
     @abstractmethod
-    def get_by_id(self, user_id: int) -> Optional[UserRecord]:
+    def get_user_by_id(self, user_id: int) -> Optional[UserRecord]:
         """Return user record by ID, or None."""
 
     @abstractmethod
