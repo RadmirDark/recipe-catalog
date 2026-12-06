@@ -5,7 +5,8 @@ from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest  # noqa: E402
-from PyQt6.QtWidgets import QApplication  # noqa: E402
+from PyQt6.QtGui import QPalette  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QWidget  # noqa: E402
 
 from src.app import build_application  # noqa: E402
 from src.ui.dialogs import (  # noqa: E402
@@ -27,6 +28,11 @@ def test_gui_windows_instantiate_and_filter(qapp):
     base_dir = Path(__file__).resolve().parent.parent
     ctx, window = build_application(db_path=":memory:", base_dir=base_dir)
 
+    assert (
+        qapp.palette().color(QPalette.ColorRole.Window).name().lower()
+        == "#faf8f5"
+    )
+
     assert window._grid_layout.count() == 12
     window._search_edit.setText("Борщ")
     assert window._grid_layout.count() == 1
@@ -44,6 +50,7 @@ def test_gui_windows_instantiate_and_filter(qapp):
         base_dir=base_dir,
     )
     assert "Борщ" in detail.windowTitle()
+    assert detail.findChild(QWidget, "ScrollContent") is not None
 
     auth_dlg = AuthDialog(ctx.auth_service)
     assert auth_dlg._tabs.count() == 3

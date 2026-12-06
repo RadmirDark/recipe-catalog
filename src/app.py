@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 from typing import Tuple
 
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QColor, QPalette
 from PyQt6.QtWidgets import QApplication
 
 from src.database.seed import seed_database
@@ -45,6 +47,38 @@ class AppContext:
         )
 
 
+def apply_light_theme(app: QApplication, qss_path: Path) -> None:
+    """Force a consistent light Fusion palette independent of OS dark mode."""
+    app.setStyle("Fusion")
+    if hasattr(Qt, "ColorScheme") and hasattr(
+        app.styleHints(), "setColorScheme"
+    ):
+        app.styleHints().setColorScheme(Qt.ColorScheme.Light)
+
+    palette = QPalette()
+    color_roles = {
+        QPalette.ColorRole.Window: "#FAF8F5",
+        QPalette.ColorRole.WindowText: "#262322",
+        QPalette.ColorRole.Base: "#FFFFFF",
+        QPalette.ColorRole.AlternateBase: "#F5F0E8",
+        QPalette.ColorRole.ToolTipBase: "#FFFFFF",
+        QPalette.ColorRole.ToolTipText: "#262322",
+        QPalette.ColorRole.Text: "#262322",
+        QPalette.ColorRole.Button: "#F2EDE4",
+        QPalette.ColorRole.ButtonText: "#262322",
+        QPalette.ColorRole.BrightText: "#FFFFFF",
+        QPalette.ColorRole.Highlight: "#D95D39",
+        QPalette.ColorRole.HighlightedText: "#FFFFFF",
+        QPalette.ColorRole.PlaceholderText: "#8C857F",
+    }
+    for role, hex_color in color_roles.items():
+        palette.setColor(role, QColor(hex_color))
+    app.setPalette(palette)
+
+    if qss_path.exists():
+        app.setStyleSheet(qss_path.read_text(encoding="utf-8"))
+
+
 def build_application(
     db_path: str = "data/recipes.db",
     base_dir: Path = Path(__file__).resolve().parent.parent,
@@ -53,8 +87,8 @@ def build_application(
     ctx = AppContext(db_path=db_path, base_dir=base_dir)
     qss_path = Path(__file__).resolve().parent / "ui" / "styles.qss"
     app = QApplication.instance()
-    if app is not None and qss_path.exists():
-        app.setStyleSheet(qss_path.read_text(encoding="utf-8"))
+    if app is not None:
+        apply_light_theme(app, qss_path)
 
     window = MainWindow(
         catalog_service=ctx.catalog_service,

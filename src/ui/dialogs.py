@@ -73,7 +73,9 @@ class RecipeDetailDialog(QDialog):
         root = QVBoxLayout(self)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.viewport().setObjectName("ScrollContent")
         container = QWidget()
+        container.setObjectName("ScrollContent")
         self._body = QVBoxLayout(container)
         self._body.setSpacing(12)
         scroll.setWidget(container)
@@ -304,6 +306,7 @@ class AuthDialog(QDialog):
 
     def _build_login_tab(self) -> QWidget:
         tab = QWidget()
+        tab.setObjectName("TabPage")
         lay = QVBoxLayout(tab)
         form = QFormLayout()
         self._login_user = QLineEdit()
@@ -329,6 +332,7 @@ class AuthDialog(QDialog):
 
     def _build_register_tab(self) -> QWidget:
         tab = QWidget()
+        tab.setObjectName("TabPage")
         lay = QVBoxLayout(tab)
         form = QFormLayout()
         self._reg_user = QLineEdit()
@@ -355,6 +359,7 @@ class AuthDialog(QDialog):
 
     def _build_recovery_tab(self) -> QWidget:
         tab = QWidget()
+        tab.setObjectName("TabPage")
         lay = QVBoxLayout(tab)
         form = QFormLayout()
         self._rec_user = QLineEdit()
@@ -647,6 +652,7 @@ class AdminPanelDialog(QDialog):
         lay.addWidget(tabs)
 
         rec_tab = QWidget()
+        rec_tab.setObjectName("TabPage")
         rec_lay = QVBoxLayout(rec_tab)
         btn_row = QHBoxLayout()
         add_btn = QPushButton("+ Добавить рецепт")
@@ -677,6 +683,7 @@ class AdminPanelDialog(QDialog):
         tabs.addTab(rec_tab, "Рецепты (CRUD)")
 
         com_tab = QWidget()
+        com_tab.setObjectName("TabPage")
         com_lay = QVBoxLayout(com_tab)
         del_c_btn = QPushButton("Удалить выбранный комментарий")
         del_c_btn.setObjectName("DangerButton")
@@ -696,6 +703,7 @@ class AdminPanelDialog(QDialog):
         tabs.addTab(com_tab, "Модерация комментариев")
 
         usr_tab = QWidget()
+        usr_tab.setObjectName("TabPage")
         usr_lay = QVBoxLayout(usr_tab)
         blk_btn = QPushButton("Заблокировать / Разблокировать")
         blk_btn.setObjectName("PrimaryButton")

@@ -195,7 +195,9 @@ class MainWindow(QMainWindow):
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.viewport().setObjectName("ScrollContent")
         grid_host = QWidget()
+        grid_host.setObjectName("ScrollContent")
         self._grid_layout = QGridLayout(grid_host)
         self._grid_layout.setContentsMargins(20, 20, 20, 20)
         self._grid_layout.setSpacing(16)
