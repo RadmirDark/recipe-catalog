@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.domain.entities import Recipe
-from src.patterns.observer import EventBus, EventType, IEventObserver
+from src.patterns.observer import EventBus, EventType
 from src.services.admin_service import AdminService
 from src.services.auth_service import AuthService
 from src.services.catalog_service import RecipeCatalogService
@@ -36,7 +36,7 @@ from src.ui.dialogs import (
 from src.ui.widgets import RecipeCard
 
 
-class MainWindow(QMainWindow, IEventObserver):
+class MainWindow(QMainWindow):
     """Primary desktop window for browsing and managing recipes."""
 
     def __init__(

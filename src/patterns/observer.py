@@ -1,7 +1,6 @@
 """Observer pattern for decoupled domain-to-UI event notifications."""
-from abc import ABC, abstractmethod
 from enum import Enum
-from typing import Dict, List
+from typing import Dict, List, Protocol
 
 
 class EventType(Enum):
@@ -14,10 +13,9 @@ class EventType(Enum):
     USERS_MODERATION_CHANGED = "users_moderation_changed"
 
 
-class IEventObserver(ABC):
-    """Subscriber interface notified when domain state changes."""
+class IEventObserver(Protocol):
+    """Subscriber protocol notified when domain state changes."""
 
-    @abstractmethod
     def on_event(self, event_type: EventType) -> None:
         """Handle a published application event."""
 
