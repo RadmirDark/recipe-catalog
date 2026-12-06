@@ -1,0 +1,189 @@
+/* Warm culinary light theme for Recipe Catalog */
+QWidget {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    color: #262322;
+}
+
+QMainWindow, QDialog {
+    background-color: #FAF8F5;
+}
+
+QFrame#TopBar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E8E2D9;
+}
+
+QFrame#Sidebar {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E8E2D9;
+}
+
+QFrame#RecipeCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2D9;
+    border-radius: 12px;
+}
+
+QFrame#RecipeCard:hover {
+    border: 1px solid #D95D39;
+}
+
+QFrame#SectionCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2D9;
+    border-radius: 10px;
+}
+
+QLabel#AppTitle {
+    font-size: 19px;
+    font-weight: 700;
+    color: #262322;
+}
+
+QLabel#CardTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #262322;
+}
+
+QLabel#CardMeta {
+    font-size: 12px;
+    color: #6B6560;
+}
+
+QLabel#RatingBadge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #B87D14;
+    background-color: #FFF5DC;
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+
+QLabel#RoleBadge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #262322;
+    background-color: #F2EDE4;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+QLabel#SectionHeader {
+    font-size: 14px;
+    font-weight: 700;
+    color: #262322;
+}
+
+QLineEdit, QTextEdit, QComboBox, QSpinBox {
+    background-color: #FFFFFF;
+    border: 1px solid #D9D1C5;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #262322;
+}
+
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus {
+    border: 1px solid #D95D39;
+}
+
+QPushButton {
+    background-color: #F2EDE4;
+    color: #262322;
+    border: 1px solid #E0D7CA;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #E8E0D4;
+}
+
+QPushButton#PrimaryButton {
+    background-color: #D95D39;
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#PrimaryButton:hover {
+    background-color: #C24D2B;
+}
+
+QPushButton#DangerButton {
+    background-color: #B83A3A;
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#DangerButton:hover {
+    background-color: #9E2E2E;
+}
+
+QPushButton#FavButton {
+    background-color: #FFF5F2;
+    color: #D95D39;
+    border: 1px solid #F0C9BD;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 700;
+}
+
+QListWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2D9;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QListWidget::item {
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+QListWidget::item:selected {
+    background-color: #D95D39;
+    color: #FFFFFF;
+}
+
+QTableWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E2D9;
+    gridline-color: #EFEAE2;
+    border-radius: 8px;
+}
+
+QHeaderView::section {
+    background-color: #F5F0E8;
+    color: #262322;
+    padding: 6px 8px;
+    border: none;
+    border-bottom: 1px solid #E0D7CA;
+    font-weight: 700;
+}
+
+QTabWidget::pane {
+    border: 1px solid #E8E2D9;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+}
+
+QTabBar::tab {
+    background-color: #EFEAE2;
+    padding: 8px 16px;
+    margin-right: 4px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: 600;
+}
+
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    color: #D95D39;
+}
+
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
